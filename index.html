@@ -6,10 +6,12 @@
 <meta name="color-scheme" content="light"/>
 <link rel="icon" href="data:,"/>
 <title>Lotería — robertmcatee.net</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Fraunces';src:url('fonts/fraunces.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Inter';src:url('fonts/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
+body{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
 :root{
   --paper:#f7ead2; --paper2:#fff8e8; --ink:#26201a; --muted:#6f6152;
   --rosa:#e5447e; --turq:#17919b; --mari:#f2a007; --verde:#4c9a3f; --indigo:#2e4a9e; --chile:#d23b2a; --uva:#7a3f8c;
@@ -19,8 +21,8 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px 56px}
 a{color:var(--indigo)}
 /* livery ribbon */
-.ribbon{background:#571c24;color:#e8a91c;display:flex;gap:6px;align-items:center;padding:2px 10px;font-family:Fraunces,serif;letter-spacing:.04em;font-size:14px;position:relative;z-index:5;min-height:46px}
-.ribbon b{color:#f5d67a;letter-spacing:.12em;padding:0 6px}
+.ribbon{background:#571c24;color:#e8a91c;display:flex;gap:6px;align-items:center;padding:2px 10px;font-family:Fraunces,serif;letter-spacing:.04em;font-size:14px;position:relative;z-index:5;min-height:46px;user-select:none;-webkit-user-select:none}
+.ribbon .home{color:#f5d67a;letter-spacing:.12em;font-weight:700}
 .ribbon a{color:#f0d9a0;text-decoration:none;font-weight:600;padding:13px 10px;display:block}
 .ribbon a:hover{text-decoration:underline}
 .ribbon .sp{flex:1}
@@ -46,6 +48,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:.95;margin:0}
 .caller-card{border:3px solid var(--ink);background:#fff;margin:0 auto;max-width:240px;box-shadow:4px 4px 0 var(--ink)}
 .caller-art{aspect-ratio:1/1;display:grid;place-items:center;font-size:104px;position:relative;overflow:hidden}
 .caller-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.caller-art .cardback{width:100%;display:grid;place-items:center}
 .caller-name{border-top:3px solid var(--ink);text-align:center;font-family:Fraunces,serif;font-weight:900;font-size:23px;padding:7px 6px 3px;text-transform:uppercase;letter-spacing:.03em}
 .caller-en{text-align:center;font-size:12.5px;color:var(--muted);padding-bottom:8px;text-transform:uppercase;letter-spacing:.12em;font-weight:600}
 .caller-num{position:absolute;top:8px;left:10px;background:var(--ink);color:#fff;font-family:Fraunces,serif;font-weight:900;font-size:15px;padding:2px 8px;z-index:2}
@@ -103,7 +106,7 @@ footer{margin-top:38px;border-top:3px solid var(--ink);padding-top:14px;display:
 </style>
 </head>
 <body>
-<div class="ribbon"><b>ROBERT MᶜATEE</b><span class="sp"></span><a href="https://robertmcatee.net/projects/">Projects</a><a href="https://robertmcatee.net/log/">The Log</a></div>
+<div class="ribbon"><a class="home" href="https://robertmcatee.net/">ROBERT MᶜATEE</a><span class="sp"></span><a href="https://robertmcatee.net/projects/">Projects</a><a href="https://robertmcatee.net/log/">The Log</a></div>
 <div class="wrap">
   <div class="papel" id="papel" aria-hidden="true"></div>
 
@@ -120,7 +123,7 @@ footer{margin-top:38px;border-top:3px solid var(--ink);padding-top:14px;display:
       <div class="panel-h"><h2>El Cantador</h2><span class="tag">The Caller</span></div>
       <div class="panel-b">
         <div class="caller-card" id="callerCard">
-          <div class="caller-art" id="callerArt" style="background:#f2a007"><span class="caller-num" id="callerNum">—</span><span id="callerGlyph">🎴</span></div>
+          <div class="caller-art" id="callerArt" style="background:#f2a007"><span class="caller-num" id="callerNum">—</span><span id="callerGlyph" class="cardback"><svg viewBox="0 0 120 120" width="62%" aria-hidden="true"><g fill="none" stroke="#26201a" stroke-width="3"><circle cx="60" cy="46" r="17" fill="#fff8e8"/><g stroke-linecap="round"><path d="M60 18v-8M60 74v8M32 46h-8M88 46h8M40 26l-6-6M80 26l6-6M40 66l-6 6M80 66l6 6"/></g></g><text x="60" y="106" text-anchor="middle" font-family="Fraunces,serif" font-weight="900" font-size="16" fill="#26201a" letter-spacing="2">LOTERÍA</text></svg></span></div>
           <div class="caller-name" id="callerName">¿Listos?</div>
           <div class="caller-en" id="callerEn">Ready?</div>
         </div>
@@ -249,14 +252,14 @@ let deck=[],called=[],tabla=[],rival=[],marked=new Set(),rivalMarked=new Set(),t
 (function(){const cols=["#e5447e","#17919b","#f2a007","#4c9a3f","#7a3f8c","#d23b2a"];let h="";for(let i=0;i<14;i++){const c=cols[i%cols.length];h+=`<svg viewBox="0 0 64 44"><rect width="64" height="44" fill="${c}"/><circle cx="16" cy="14" r="5" fill="var(--paper)"/><circle cx="48" cy="14" r="5" fill="var(--paper)"/><rect x="24" y="24" width="16" height="10" fill="var(--paper)"/><circle cx="32" cy="14" r="4" fill="var(--paper)"/></svg>`}$("#papel").innerHTML=h})();
 
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const ARTV=4;function artHTML(card,big){return `<img src="art/${card.slug}.png?v=${ARTV}" alt="" onerror="this.remove()">`}
+const ARTV=4;const BACKSVG=`<svg viewBox="0 0 120 120" width="62%" aria-hidden="true"><g fill="none" stroke="#26201a" stroke-width="3"><circle cx="60" cy="46" r="17" fill="#fff8e8"/><g stroke-linecap="round"><path d="M60 18v-8M60 74v8M32 46h-8M88 46h8M40 26l-6-6M80 26l6-6M40 66l-6 6M80 66l6 6"/></g></g><text x="60" y="106" text-anchor="middle" font-family="Fraunces,serif" font-weight="900" font-size="16" fill="#26201a" letter-spacing="2">LOTERÍA</text></svg>`;function artHTML(card,big){return `<img src="art/${card.slug}.png?v=${ARTV}" alt="" onerror="this.remove()">`}
 function renderDeck(){$("#deckGrid").innerHTML=CARDS.map(c=>`<div class="dcell ${called.includes(c.n)?"out":""}" id="deck-${c.n}"><div class="art" style="background:${c.color}">${artHTML(c)}<span>${c.glyph}</span></div><div class="nm">${c.n}. ${c.es}</div></div>`).join("")}
 function renderTabla(){$("#tabla").innerHTML=tabla.map((n,i)=>{const c=CARDS[n-1];return `<button class="cell ${marked.has(i)?"marked":""}" data-i="${i}"><span class="art" style="background:${c.color}">${artHTML(c)}<span>${c.glyph}</span></span><span class="bean">🫘</span><span class="nm">${c.es}</span><span class="en">${c.en}</span></button>`}).join("");
  document.querySelectorAll(".cell").forEach(el=>el.onclick=()=>{if(over)return;const i=+el.dataset.i;marked.has(i)?marked.delete(i):marked.add(i);renderTabla()});
  $("#rival").innerHTML=rival.map((n,i)=>{const c=CARDS[n-1];return `<div class="rcell ${rivalMarked.has(i)?"marked":""}" title="${c.es}"><span class="art" style="background:${c.color}">${artHTML(c)}<span>${c.glyph}</span></span><span class="bean">🫘</span></div>`}).join("")}
 function setStatus(msg,kind){const s=$("#status");s.innerHTML=msg;s.className="status"+(kind?" "+kind:"")}
 function newGame(newTablaToo=true){stopAuto();deck=shuffle(CARDS.map(c=>c.n));called=[];over=false;if(newTablaToo||!tabla.length){tabla=shuffle(CARDS.map(c=>c.n)).slice(0,16);rival=shuffle(CARDS.map(c=>c.n)).slice(0,16)}marked=new Set();rivalMarked=new Set();
- $("#callerGlyph").textContent="🎴";$("#callerArt").style.background="#f2a007";$("#callerName").textContent="¿Listos?";$("#callerEn").textContent="Ready?";$("#callerNum").textContent="—";$("#callerCall").textContent="Corre y se va corriendo con…";$("#callerCallEn").textContent="It runs and it goes running with…";
+ $("#callerGlyph").innerHTML=BACKSVG;$("#callerArt").style.background="#f2a007";$("#callerName").textContent="¿Listos?";$("#callerEn").textContent="Ready?";$("#callerNum").textContent="—";$("#callerCall").textContent="Corre y se va corriendo con…";$("#callerCallEn").textContent="It runs and it goes running with…";
  $("#history").innerHTML="";updateCount();renderTabla();renderDeck();setStatus("Fresh deck, fresh tabla. Press <b>Sing a card</b> — or set the caller running on auto.")}
 function updateCount(){$("#countLine").textContent=`${deck.length} card${deck.length===1?"":"s"} left · ${called.length} called`}
 function patternCells(){const p=$("#pattern").value;if(p==="corners")return[0,3,12,15];if(p==="center")return[5,6,9,10];if(p==="full")return[...Array(16).keys()];return null}
