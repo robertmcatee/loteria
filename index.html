@@ -44,7 +44,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:.95;margin:0}
 .panel-b{padding:14px}
 /* caller card */
 .caller-card{border:3px solid var(--ink);background:#fff;margin:0 auto;max-width:240px;box-shadow:4px 4px 0 var(--ink)}
-.caller-art{height:190px;display:grid;place-items:center;font-size:104px;position:relative;overflow:hidden}
+.caller-art{aspect-ratio:1/1;display:grid;place-items:center;font-size:104px;position:relative;overflow:hidden}
 .caller-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .caller-name{border-top:3px solid var(--ink);text-align:center;font-family:Fraunces,serif;font-weight:900;font-size:23px;padding:7px 6px 3px;text-transform:uppercase;letter-spacing:.03em}
 .caller-en{text-align:center;font-size:12.5px;color:var(--muted);padding-bottom:8px;text-transform:uppercase;letter-spacing:.12em;font-weight:600}
@@ -68,7 +68,7 @@ select{border:2px solid var(--ink);background:#fff;padding:8px;font:inherit;font
 /* tabla */
 .tabla-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .cell{border:2.5px solid var(--ink);background:#fff;cursor:pointer;padding:0;text-align:center;position:relative;overflow:hidden;font-family:inherit}
-.cell .art{height:86px;display:grid;place-items:center;font-size:52px;position:relative}
+.cell .art{aspect-ratio:1/1;display:grid;place-items:center;font-size:52px;position:relative}
 .cell .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cell .nm{border-top:2.5px solid var(--ink);font-family:Fraunces,serif;font-weight:900;font-size:13.5px;text-transform:uppercase;padding:4px 2px 1px;line-height:1.05}
 .cell .en{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600;padding-bottom:5px}
@@ -77,13 +77,13 @@ select{border:2px solid var(--ink);background:#fff;padding:8px;font:inherit;font
 .cell.marked .bean{display:grid}
 .cell.marked .art{opacity:.55}
 .cell.win{outline:4px solid var(--verde);outline-offset:-2px}
-@media(max-width:560px){.cell .art{height:64px;font-size:40px}.cell .nm{font-size:11px}}
+@media(max-width:560px){.cell .art{font-size:40px}.cell .nm{font-size:11px}}
 .status{border:2.5px solid var(--ink);padding:12px 14px;font-weight:600;font-size:15px;margin-bottom:14px;background:#fff}
 .status.good{background:#dff0d2}
 .status.bad{background:#f9dcd4}
 .rival-wrap{margin-top:18px}
 .rival-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.rcell{border:2px solid var(--ink);height:52px;display:grid;place-items:center;font-size:22px;background:#fff;position:relative;overflow:hidden}
+.rcell{border:2px solid var(--ink);aspect-ratio:1/1;display:grid;place-items:center;font-size:22px;background:#fff;position:relative;overflow:hidden}
 .rcell .art{position:absolute;inset:0;display:grid;place-items:center}
 .rcell .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rcell .art span{font-size:22px}
@@ -93,7 +93,7 @@ select{border:2px solid var(--ink);background:#fff;padding:8px;font:inherit;font
 .deck{margin-top:26px}
 .deck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px}
 .dcell{border:2px solid var(--ink);background:#fff;text-align:center}
-.dcell .art{height:64px;display:grid;place-items:center;font-size:38px;position:relative}
+.dcell .art{aspect-ratio:1/1;display:grid;place-items:center;font-size:38px;position:relative}
 .dcell .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dcell .nm{border-top:2px solid var(--ink);font-family:Fraunces,serif;font-weight:900;font-size:11px;text-transform:uppercase;padding:3px 2px;line-height:1.1}
 .dcell.out{opacity:.38;filter:grayscale(.5)}
@@ -249,7 +249,7 @@ let deck=[],called=[],tabla=[],rival=[],marked=new Set(),rivalMarked=new Set(),t
 (function(){const cols=["#e5447e","#17919b","#f2a007","#4c9a3f","#7a3f8c","#d23b2a"];let h="";for(let i=0;i<14;i++){const c=cols[i%cols.length];h+=`<svg viewBox="0 0 64 44"><rect width="64" height="44" fill="${c}"/><circle cx="16" cy="14" r="5" fill="var(--paper)"/><circle cx="48" cy="14" r="5" fill="var(--paper)"/><rect x="24" y="24" width="16" height="10" fill="var(--paper)"/><circle cx="32" cy="14" r="4" fill="var(--paper)"/></svg>`}$("#papel").innerHTML=h})();
 
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function artHTML(card,big){return `<img src="art/${card.slug}.png" alt="" onerror="this.remove()">`}
+const ARTV=4;function artHTML(card,big){return `<img src="art/${card.slug}.png?v=${ARTV}" alt="" onerror="this.remove()">`}
 function renderDeck(){$("#deckGrid").innerHTML=CARDS.map(c=>`<div class="dcell ${called.includes(c.n)?"out":""}" id="deck-${c.n}"><div class="art" style="background:${c.color}">${artHTML(c)}<span>${c.glyph}</span></div><div class="nm">${c.n}. ${c.es}</div></div>`).join("")}
 function renderTabla(){$("#tabla").innerHTML=tabla.map((n,i)=>{const c=CARDS[n-1];return `<button class="cell ${marked.has(i)?"marked":""}" data-i="${i}"><span class="art" style="background:${c.color}">${artHTML(c)}<span>${c.glyph}</span></span><span class="bean">🫘</span><span class="nm">${c.es}</span><span class="en">${c.en}</span></button>`}).join("");
  document.querySelectorAll(".cell").forEach(el=>el.onclick=()=>{if(over)return;const i=+el.dataset.i;marked.has(i)?marked.delete(i):marked.add(i);renderTabla()});
