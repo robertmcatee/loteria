@@ -83,8 +83,11 @@ select{border:2px solid var(--ink);background:#fff;padding:8px;font:inherit;font
 .status.bad{background:#f9dcd4}
 .rival-wrap{margin-top:18px}
 .rival-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.rcell{border:2px solid var(--ink);height:44px;display:grid;place-items:center;font-size:22px;background:#fff;position:relative}
-.rcell .bean{position:absolute;inset:0;display:none;place-items:center;font-size:28px}
+.rcell{border:2px solid var(--ink);height:52px;display:grid;place-items:center;font-size:22px;background:#fff;position:relative;overflow:hidden}
+.rcell .art{position:absolute;inset:0;display:grid;place-items:center}
+.rcell .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rcell .art span{font-size:22px}
+.rcell .bean{position:absolute;inset:0;display:none;place-items:center;font-size:28px;z-index:2}
 .rcell.marked .bean{display:grid}
 .rcell.marked{background:#eee2c8}
 .deck{margin-top:26px}
@@ -250,7 +253,7 @@ function artHTML(card,big){return `<img src="art/${card.slug}.png" alt="" onerro
 function renderDeck(){$("#deckGrid").innerHTML=CARDS.map(c=>`<div class="dcell ${called.includes(c.n)?"out":""}" id="deck-${c.n}"><div class="art" style="background:${c.color}">${artHTML(c)}<span>${c.glyph}</span></div><div class="nm">${c.n}. ${c.es}</div></div>`).join("")}
 function renderTabla(){$("#tabla").innerHTML=tabla.map((n,i)=>{const c=CARDS[n-1];return `<button class="cell ${marked.has(i)?"marked":""}" data-i="${i}"><span class="art" style="background:${c.color}">${artHTML(c)}<span>${c.glyph}</span></span><span class="bean">🫘</span><span class="nm">${c.es}</span><span class="en">${c.en}</span></button>`}).join("");
  document.querySelectorAll(".cell").forEach(el=>el.onclick=()=>{if(over)return;const i=+el.dataset.i;marked.has(i)?marked.delete(i):marked.add(i);renderTabla()});
- $("#rival").innerHTML=rival.map((n,i)=>{const c=CARDS[n-1];return `<div class="rcell ${rivalMarked.has(i)?"marked":""}" title="${c.es}"><span>${c.glyph}</span><span class="bean">🫘</span></div>`}).join("")}
+ $("#rival").innerHTML=rival.map((n,i)=>{const c=CARDS[n-1];return `<div class="rcell ${rivalMarked.has(i)?"marked":""}" title="${c.es}"><span class="art" style="background:${c.color}">${artHTML(c)}<span>${c.glyph}</span></span><span class="bean">🫘</span></div>`}).join("")}
 function setStatus(msg,kind){const s=$("#status");s.innerHTML=msg;s.className="status"+(kind?" "+kind:"")}
 function newGame(newTablaToo=true){stopAuto();deck=shuffle(CARDS.map(c=>c.n));called=[];over=false;if(newTablaToo||!tabla.length){tabla=shuffle(CARDS.map(c=>c.n)).slice(0,16);rival=shuffle(CARDS.map(c=>c.n)).slice(0,16)}marked=new Set();rivalMarked=new Set();
  $("#callerGlyph").textContent="🎴";$("#callerArt").style.background="#f2a007";$("#callerName").textContent="¿Listos?";$("#callerEn").textContent="Ready?";$("#callerNum").textContent="—";$("#callerCall").textContent="Corre y se va corriendo con…";$("#callerCallEn").textContent="It runs and it goes running with…";
