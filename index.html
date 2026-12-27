@@ -70,14 +70,14 @@ select{border:2px solid var(--ink);background:#fff;padding:8px;font:inherit;font
 .cell{border:2.5px solid var(--ink);background:#fff;cursor:pointer;padding:0;text-align:center;position:relative;overflow:hidden;font-family:inherit}
 .cell .art{aspect-ratio:1/1;display:grid;place-items:center;font-size:52px;position:relative}
 .cell .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cell .nm{border-top:2.5px solid var(--ink);font-family:Fraunces,serif;font-weight:900;font-size:13.5px;text-transform:uppercase;padding:4px 2px 1px;line-height:1.05}
-.cell .en{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600;padding-bottom:5px}
+.cell .nm{display:block;border-top:2.5px solid var(--ink);font-family:Fraunces,serif;font-weight:900;font-size:13px;text-transform:uppercase;padding:4px 2px 1px;line-height:1.1}
+.cell .en{display:block;font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600;padding-bottom:5px}
 .cell.called{cursor:pointer}
 .cell .bean{position:absolute;inset:0;display:none;place-items:center;font-size:64px;z-index:3;text-shadow:0 2px 0 rgba(0,0,0,.3)}
 .cell.marked .bean{display:grid}
 .cell.marked .art{opacity:.55}
 .cell.win{outline:4px solid var(--verde);outline-offset:-2px}
-@media(max-width:560px){.cell .art{font-size:40px}.cell .nm{font-size:11px}}
+@media(max-width:560px){.cell .art{font-size:40px}.cell .nm{font-size:10.5px}.cell .en{font-size:8.5px}}
 .status{border:2.5px solid var(--ink);padding:12px 14px;font-weight:600;font-size:15px;margin-bottom:14px;background:#fff}
 .status.good{background:#dff0d2}
 .status.bad{background:#f9dcd4}
