@@ -12,8 +12,7 @@ house's own riddling calls, and artwork drawn for this house. Card art lives in
 `art/<slug>.png`; the page loads it when present and falls back to the card's
 glyph tile when not, so art can land in tranches without touching the game.
 
-One name is the house's own: **El Bailador** (the dancer) stands at no. 26,
-where the traditional deck carries a name that has aged badly.
+All fifty-four canonical names are kept, including **El Negrito** at no. 26.
 
 ## Play
 
