@@ -67,12 +67,12 @@ select{border:2px solid var(--ink);background:#fff;padding:8px;font:inherit;font
 .history .h.mine{outline:3px solid var(--verde);outline-offset:-1px}
 .countline{font-size:13px;color:var(--muted);text-align:center;margin-top:10px;font-weight:600}
 /* tabla */
-.tabla-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tabla-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;container-type:inline-size}
 .cell{border:2.5px solid var(--ink);background:#fff;cursor:pointer;padding:0;text-align:center;position:relative;overflow:hidden;font-family:inherit}
 .cell .art{aspect-ratio:1/1;display:grid;place-items:center;font-size:52px;position:relative}
 .cell .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cell .nm{display:block;font-family:Fraunces,serif;font-weight:900;font-size:clamp(9px,2.4vw,12.5px);text-transform:uppercase;padding:5px 1px 0;line-height:1.1;white-space:nowrap}
-.cell .en{display:block;font-size:clamp(7.5px,2vw,9.5px);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600;padding-bottom:5px;white-space:nowrap}
+.cell .nm{display:block;font-family:Fraunces,serif;font-weight:900;font-size:clamp(9px,2.4vw,12.5px);font-size:clamp(7px,2.3cqw,12.5px);text-transform:uppercase;padding:5px 1px 0;line-height:1.1;white-space:nowrap;letter-spacing:0}
+.cell .en{display:block;font-family:Inter,system-ui,sans-serif;font-size:clamp(7.5px,2vw,9.5px);font-size:clamp(6.5px,2cqw,9.5px);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:600;padding-bottom:5px;white-space:nowrap}
 .cell.called{cursor:pointer}
 .cell .bean{position:absolute;inset:0;display:none;place-items:center;font-size:64px;z-index:3;text-shadow:0 2px 0 rgba(0,0,0,.3)}
 .cell.marked .bean{display:grid}
