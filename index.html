@@ -9,6 +9,9 @@
 <style>
 @font-face{font-family:'Fraunces';src:url('fonts/fraunces.woff2') format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Inter';src:url('fonts/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Tobacco Serif';src:url('fonts/tobacco-serif-regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+#ribbonStd{user-select:none;-webkit-user-select:none}
+#ribbonStd a{padding:6px 0}
 *{box-sizing:border-box}
 body{-webkit-tap-highlight-color:transparent}
 button{touch-action:manipulation}
@@ -20,12 +23,7 @@ button{touch-action:manipulation}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px 56px}
 a{color:var(--indigo)}
-/* livery ribbon */
-.ribbon{background:#571c24;color:#e8a91c;display:flex;gap:6px;align-items:center;padding:2px 10px;font-family:Fraunces,serif;letter-spacing:.04em;font-size:14px;position:relative;z-index:5;min-height:46px;user-select:none;-webkit-user-select:none}
-.ribbon .home{color:#f5d67a;letter-spacing:.12em;font-weight:700}
-.ribbon a{color:#f0d9a0;text-decoration:none;font-weight:600;padding:13px 10px;display:block}
-.ribbon a:hover{text-decoration:underline}
-.ribbon .sp{flex:1}
+/* livery ribbon — the estate standard, as on The Log and the Shelf */
 /* papel picado */
 .papel{display:flex;gap:6px;overflow:hidden;padding:10px 2px 0}
 .papel svg{flex:1 0 64px;height:44px;filter:drop-shadow(2px 3px 0 rgba(38,32,26,.25))}
@@ -106,7 +104,7 @@ footer{margin-top:38px;border-top:3px solid var(--ink);padding-top:14px;display:
 </style>
 </head>
 <body>
-<div class="ribbon"><a class="home" href="https://robertmcatee.net/">ROBERT MᶜATEE</a><span class="sp"></span><a href="https://robertmcatee.net/projects/">Projects</a><a href="https://robertmcatee.net/log/">The Log</a></div>
+<div id="ribbonStd" style="background:#58111A;color:#DAA520;font-family:'Tobacco Serif',Georgia,'Times New Roman',serif;display:flex;justify-content:space-between;align-items:center;padding:7px 14px;font-size:13.5px;line-height:1.4"><a href="https://robertmcatee.net/" style="color:#DAA520;text-decoration:none;letter-spacing:.14em">ROBERT MᶜATEE</a><span><a href="https://robertmcatee.net/projects" style="color:#DAA520;text-decoration:none;margin-left:16px">Projects</a><a href="https://robertmcatee.net/log" style="color:#DAA520;text-decoration:none;margin-left:16px">The Log</a></span></div>
 <div class="wrap">
   <div class="papel" id="papel" aria-hidden="true"></div>
 
