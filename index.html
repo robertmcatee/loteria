@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<link rel="icon" href="data:,"/>
+<title>Lotería — robertmcatee.net</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --paper:#f7ead2; --paper2:#fff8e8; --ink:#26201a; --muted:#6f6152;
+  --rosa:#e5447e; --turq:#17919b; --mari:#f2a007; --verde:#4c9a3f; --indigo:#2e4a9e; --chile:#d23b2a; --uva:#7a3f8c;
+  --shadow:5px 5px 0 var(--ink);
+}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 56px}
+a{color:var(--indigo)}
+/* livery ribbon */
+.ribbon{background:#571c24;color:#e8a91c;display:flex;gap:18px;align-items:center;padding:8px 16px;font-family:Fraunces,serif;letter-spacing:.04em;font-size:14px}
+.ribbon b{color:#f5d67a;letter-spacing:.12em}
+.ribbon a{color:#f0d9a0;text-decoration:none;font-weight:600}
+.ribbon a:hover{text-decoration:underline}
+.ribbon .sp{flex:1}
+/* papel picado */
+.papel{display:flex;gap:6px;overflow:hidden;padding:10px 2px 0}
+.papel svg{flex:1 0 64px;height:44px;filter:drop-shadow(2px 3px 0 rgba(38,32,26,.25))}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:.95;margin:0}
+.hero{text-align:center;padding:22px 10px 6px}
+.hero .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.hero h1{font-size:clamp(52px,9vw,96px);font-weight:900;letter-spacing:.01em}
+.hero h1 .i{color:var(--chile)}
+.hero p{max-width:62ch;margin:10px auto 0;color:var(--muted);font-size:16.5px}
+.hero p strong{color:var(--ink)}
+/* layout */
+.game{display:grid;grid-template-columns:340px 1fr;gap:18px;margin-top:22px;align-items:start}
+@media(max-width:880px){.game{grid-template-columns:1fr}}
+.panel{border:2.5px solid var(--ink);background:var(--paper2);box-shadow:var(--shadow)}
+.panel-h{padding:10px 14px;border-bottom:2.5px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel-h h2{font-size:21px;font-weight:900}
+.panel-h .tag{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--ink);padding:3px 7px;background:var(--mari)}
+.panel-b{padding:14px}
+/* caller card */
+.caller-card{border:3px solid var(--ink);background:#fff;margin:0 auto;max-width:240px;box-shadow:4px 4px 0 var(--ink)}
+.caller-art{height:190px;display:grid;place-items:center;font-size:104px;position:relative;overflow:hidden}
+.caller-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.caller-name{border-top:3px solid var(--ink);text-align:center;font-family:Fraunces,serif;font-weight:900;font-size:23px;padding:7px 6px 3px;text-transform:uppercase;letter-spacing:.03em}
+.caller-en{text-align:center;font-size:12.5px;color:var(--muted);padding-bottom:8px;text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+.caller-num{position:absolute;top:8px;left:10px;background:var(--ink);color:#fff;font-family:Fraunces,serif;font-weight:900;font-size:15px;padding:2px 8px;z-index:2}
+.caller-call{text-align:center;font-style:italic;font-size:16.5px;margin:14px 4px 2px;font-family:Fraunces,Georgia,serif}
+.caller-call-en{text-align:center;color:var(--muted);font-size:13.5px;font-style:italic}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
+.btn{appearance:none;border:2px solid var(--ink);background:var(--ink);color:#fff8e8;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:3px 3px 0 rgba(38,32,26,.35);min-height:44px}
+.btn.sec{background:var(--paper2);color:var(--ink)}
+.btn.gold{background:var(--mari);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;justify-content:center}
+.row label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+select{border:2px solid var(--ink);background:#fff;padding:8px;font:inherit;font-size:14px;font-weight:600;min-height:40px}
+.history{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.history .h{width:38px;height:46px;border:2px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:19px;background:#fff}
+.history .h small{font-size:7.5px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1;text-align:center;padding:0 1px}
+.history .h.mine{outline:3px solid var(--verde);outline-offset:-1px}
+.countline{font-size:13px;color:var(--muted);text-align:center;margin-top:10px;font-weight:600}
+/* tabla */
+.tabla-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cell{border:2.5px solid var(--ink);background:#fff;cursor:pointer;padding:0;text-align:center;position:relative;overflow:hidden;font-family:inherit}
+.cell .art{height:86px;display:grid;place-items:center;font-size:52px;position:relative}
+.cell .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cell .nm{border-top:2.5px solid var(--ink);font-family:Fraunces,serif;font-weight:900;font-size:13.5px;text-transform:uppercase;padding:4px 2px 1px;line-height:1.05}
+.cell .en{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600;padding-bottom:5px}
+.cell.called{cursor:pointer}
+.cell .bean{position:absolute;inset:0;display:none;place-items:center;font-size:64px;z-index:3;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.cell.marked .bean{display:grid}
+.cell.marked .art{opacity:.55}
+.cell.win{outline:4px solid var(--verde);outline-offset:-2px}
+@media(max-width:560px){.cell .art{height:64px;font-size:40px}.cell .nm{font-size:11px}}
+.status{border:2.5px solid var(--ink);padding:12px 14px;font-weight:600;font-size:15px;margin-bottom:14px;background:#fff}
+.status.good{background:#dff0d2}
+.status.bad{background:#f9dcd4}
+.rival-wrap{margin-top:18px}
+.rival-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.rcell{border:2px solid var(--ink);height:44px;display:grid;place-items:center;font-size:22px;background:#fff;position:relative}
+.rcell .bean{position:absolute;inset:0;display:none;place-items:center;font-size:28px}
+.rcell.marked .bean{display:grid}
+.rcell.marked{background:#eee2c8}
+.deck{margin-top:26px}
+.deck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px}
+.dcell{border:2px solid var(--ink);background:#fff;text-align:center}
+.dcell .art{height:64px;display:grid;place-items:center;font-size:38px;position:relative}
+.dcell .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dcell .nm{border-top:2px solid var(--ink);font-family:Fraunces,serif;font-weight:900;font-size:11px;text-transform:uppercase;padding:3px 2px;line-height:1.1}
+.dcell.out{opacity:.38;filter:grayscale(.5)}
+footer{margin-top:38px;border-top:3px solid var(--ink);padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13.5px}
+.rules{font-size:14px;color:var(--muted);max-width:74ch}
+.rules li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="ribbon"><b>ROBERT MᶜATEE</b><span class="sp"></span><a href="https://robertmcatee.net/projects/">Projects</a><a href="https://robertmcatee.net/log/">The Log</a></div>
+<div class="wrap">
+  <div class="papel" id="papel" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="kicker">Un juego de la casa · A game of the house</div>
+    <h1>LOTER<span class="i">Í</span>A</h1>
+    <p>The Mexican game of chance — <strong>fifty-four cards, a caller, and your tabla</strong>.
+    The caller sings the cards; mark yours with a bean as they fall. Finish your pattern first and shout it: <strong>¡Lotería!</strong>
+    This deck is our own — the classic names, drawn our way.</p>
+  </header>
+
+  <main class="game">
+    <section class="panel" aria-label="Caller">
+      <div class="panel-h"><h2>El Cantador</h2><span class="tag">The Caller</span></div>
+      <div class="panel-b">
+        <div class="caller-card" id="callerCard">
+          <div class="caller-art" id="callerArt" style="background:#f2a007"><span class="caller-num" id="callerNum">—</span><span id="callerGlyph">🎴</span></div>
+          <div class="caller-name" id="callerName">¿Listos?</div>
+          <div class="caller-en" id="callerEn">Ready?</div>
+        </div>
+        <p class="caller-call" id="callerCall">Corre y se va corriendo con…</p>
+        <p class="caller-call-en" id="callerCallEn">It runs and it goes running with…</p>
+        <div class="controls">
+          <button class="btn gold" id="btnCall">Sing a card</button>
+          <button class="btn" id="btnAuto">▶ Auto-call</button>
+          <button class="btn sec" id="btnNew">New game</button>
+        </div>
+        <div class="row">
+          <label for="speed">Speed</label>
+          <select id="speed"><option value="5000">Slow · 5s</option><option value="3500" selected>House · 3.5s</option><option value="2200">Fast · 2.2s</option></select>
+          <label for="pattern">Pattern</label>
+          <select id="pattern">
+            <option value="line" selected>Line — any row, column, or diagonal</option>
+            <option value="corners">Four corners</option>
+            <option value="center">Centre four</option>
+            <option value="full">Full tabla</option>
+          </select>
+        </div>
+        <p class="countline" id="countLine">54 cards in the deck</p>
+        <div class="history" id="history" aria-label="Cards called"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="status" id="status">Press <b>New game</b> for a fresh tabla, then let the caller sing. Tap a square to lay a bean — but only when its card has been called, or your ¡Lotería! won't hold.</div>
+      <div class="panel">
+        <div class="panel-h"><h2>Tu Tabla</h2><span class="tag">Your board</span></div>
+        <div class="panel-b"><div class="tabla-grid" id="tabla"></div>
+          <div class="controls"><button class="btn gold" id="btnShout">¡Lotería!</button><button class="btn sec" id="btnTabla">New tabla</button></div>
+        </div>
+      </div>
+      <div class="panel rival-wrap">
+        <div class="panel-h"><h2>La Tabla Rival</h2><span class="tag">The house plays too</span></div>
+        <div class="panel-b"><div class="rival-grid" id="rival"></div>
+        <p class="countline">The rival marks its own beans as the cards fall. Beat it to the pattern.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="deck">
+    <div class="panel-h" style="border:2.5px solid var(--ink);background:var(--paper2);box-shadow:var(--shadow)"><h2>La Baraja — the deck of the house</h2><span class="tag">54 cards</span></div>
+    <p class="rules">The fifty-four classic names, kept so this deck plays with any other — but every picture is drawn for this house, and a few names are ours: the dancer stands where an older, crueller name used to. Cards grey out as they are called.</p>
+    <div class="deck-grid" id="deckGrid"></div>
+  </section>
+
+  <section class="deck">
+    <div class="panel-h" style="border:2.5px solid var(--ink);background:var(--paper2);box-shadow:var(--shadow)"><h2>How to play</h2><span class="tag">Reglas</span></div>
+    <ul class="rules">
+      <li><b>The tabla.</b> Sixteen squares, dealt at random from the fifty-four. No two tablas alike.</li>
+      <li><b>The call.</b> The cantador draws one card at a time and sings it — by its riddle as often as its name. Listen first, look second.</li>
+      <li><b>The bean.</b> A called card on your tabla earns a bean (a bottle cap or a coin does as well, at a real table).</li>
+      <li><b>The shout.</b> Complete the pattern and shout <b>¡Lotería!</b> — the game checks every bean. A bean on an uncalled card voids the shout.</li>
+      <li><b>At a real table</b> the winner takes the pot in the middle. Here, the rival tabla is playing for it.</li>
+    </ul>
+  </section>
+
+  <footer><span>Lotería — a house game. Deck and calls © the house; the game itself belongs to everyone who has ever played it.</span><span><a href="https://github.com/robertmcatee/loteria">Source on GitHub</a></span></footer>
+</div>
+<script>
+const PALETTE=["#f2a007","#e5447e","#17919b","#4c9a3f","#d23b2a","#2e4a9e","#7a3f8c"];
+// [spanish, english, glyph, call-es, call-en] — calls are the house's own, in the traditional riddling manner.
+const CARDS=[
+["El Gallo","The Rooster","🐓","El que le cantó a San Pedro","The one who sang to Saint Peter"],
+["El Diablito","The Little Devil","😈","Pórtate bien, que ahí viene","Behave yourself — here he comes"],
+["La Dama","The Lady","👒","Puliendo el paso, tan bonita","Stepping out, polished and pretty"],
+["El Catrín","The Dandy","🎩","Don Ferruco en la alameda","Don Ferruco, strolling the alameda"],
+["El Paraguas","The Umbrella","☂️","Para el sol y para el agua","For the sun and for the rain"],
+["La Sirena","The Mermaid","🧜‍♀️","Con los cantos se engaña","Her singing is the snare"],
+["La Escalera","The Ladder","🪜","Súbeme paso a pasito","Climb me, step by little step"],
+["La Botella","The Bottle","🍾","La botella del jerez","The bottle of sherry"],
+["El Barril","The Barrel","🛢️","Tanto bebió el barril","The barrel drank so much"],
+["El Árbol","The Tree","🌳","El que a buen árbol se arrima","Who leans on a good tree, rests in good shade"],
+["El Melón","The Melon","🍈","Me lo das o me lo quitas","Give it to me, or take it away"],
+["El Valiente","The Brave Man","⚔️","Por qué le corres, cobarde","Why do you run, coward"],
+["El Gorrito","The Little Bonnet","🎀","Ponle su gorrito al nene","Put the baby's bonnet on"],
+["La Muerte","Death","💀","La muerte tilica y flaca","Death, skinny and frail"],
+["La Pera","The Pear","🍐","El que espera, desespera","Who waits, despairs"],
+["La Bandera","The Flag","🚩","Verde, blanco y colorado","Green, white, and red"],
+["El Bandolón","The Mandolin","🪕","Tocando su bandolón","Playing his mandolin"],
+["El Violoncello","The Cello","🎻","Crece, crece el violoncello","It grows and grows, the cello"],
+["La Garza","The Heron","🦢","Pasó volando la garza","The heron flew past"],
+["El Pájaro","The Bird","🐦","Tuvi, tuvi, el pajarito","Tuvi, tuvi, the little bird"],
+["La Mano","The Hand","✋","La mano de un criminal","The hand of a criminal"],
+["La Bota","The Boot","👢","Una bota, igual que la otra","One boot, just like the other"],
+["La Luna","The Moon","🌙","La linterna de los enamorados","The lovers' lantern"],
+["El Cotorro","The Parrot","🦜","Cotorro, saca la pata","Parrot, stick out your foot"],
+["El Borracho","The Drunkard","🍺","El borracho, qué lata da","The drunkard — what a nuisance"],
+["El Bailador","The Dancer","🕺","Baila, baila sin parar","Dance, dance, never stop"],
+["El Corazón","The Heart","❤️","No te pierdas, corazón","Don't get lost, my heart"],
+["La Sandía","The Watermelon","🍉","La sandía, qué rebanada","The watermelon — what a slice"],
+["El Tambor","The Drum","🥁","No te arrugues, cuero viejo","Don't wrinkle, old leather"],
+["El Camarón","The Shrimp","🦐","Camarón que se duerme, se lo lleva la corriente","The shrimp that sleeps gets carried off"],
+["Las Jaras","The Arrows","🏹","Las jaras del indio Adán","The arrows of Adam the Indian"],
+["El Músico","The Musician","🎺","El músico, trompa de fierro","The musician, iron-lipped"],
+["La Araña","The Spider","🕷️","Atarántamate con las patas","She tangles you up with her legs"],
+["El Soldado","The Soldier","🪖","Uno, dos, tres, el soldado","One, two, three, the soldier"],
+["La Estrella","The Star","⭐","La estrella del norte","The north star"],
+["El Cazo","The Saucepan","🥘","El cazo, para el caldo","The pot, for the broth"],
+["El Mundo","The World","🌎","Este mundo es una bola","This world is a ball"],
+["El Apache","The Apache","🪶","Ah, Chihuahua, cuánto apache","Ah, Chihuahua, so many Apaches"],
+["El Nopal","The Cactus","🌵","Al nopal lo van a ver, nomás cuando tiene tunas","They only visit the cactus when it bears fruit"],
+["El Alacrán","The Scorpion","🦂","El alacrán, te va a picar","The scorpion — it will sting you"],
+["La Rosa","The Rose","🌹","Rosa, Rosita de Castilla","Rose, little rose of Castile"],
+["La Calavera","The Skull","☠️","Al pasar por el panteón, me encontré una calavera","Passing the graveyard, I met a skull"],
+["La Campana","The Bell","🔔","La campana de la iglesia","The church bell"],
+["El Cantarito","The Little Pitcher","🏺","Tanto va el cantarito al agua","The pitcher goes to the water once too often"],
+["El Venado","The Deer","🦌","El venado no se ve","The deer is nowhere to be seen"],
+["El Sol","The Sun","☀️","La cobija de los pobres","The blanket of the poor"],
+["La Corona","The Crown","👑","La corona del rey","The king's crown"],
+["La Chalupa","The Canoe","🛶","Rema, rema la chalupa","Row, row the chalupa"],
+["El Pino","The Pine","🌲","Fresco, oloroso y siempre verde","Fresh, fragrant, and ever green"],
+["El Pescado","The Fish","🐟","El que por la boca muere","The one who dies by his mouth"],
+["La Palma","The Palm","🌴","Palmero, sube a la palma","Climber, up the palm"],
+["La Maceta","The Flowerpot","🪴","La maceta del balcón","The flowerpot on the balcony"],
+["El Arpa","The Harp","🎼","Arpa vieja de mi tierra","Old harp of my homeland"],
+["La Rana","The Frog","🐸","Al ver a la rana, qué brinco pega","See the frog — what a jump she gives"]
+].map((c,i)=>({n:i+1,es:c[0],en:c[1],glyph:c[2],call:c[3],callEn:c[4],color:PALETTE[i%PALETTE.length],slug:c[0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-")}));
+
+const $=s=>document.querySelector(s);
+let deck=[],called=[],tabla=[],rival=[],marked=new Set(),rivalMarked=new Set(),timer=null,over=false;
+
+// papel picado banner
+(function(){const cols=["#e5447e","#17919b","#f2a007","#4c9a3f","#7a3f8c","#d23b2a"];let h="";for(let i=0;i<14;i++){const c=cols[i%cols.length];h+=`<svg viewBox="0 0 64 44"><rect width="64" height="44" fill="${c}"/><circle cx="16" cy="14" r="5" fill="var(--paper)"/><circle cx="48" cy="14" r="5" fill="var(--paper)"/><rect x="24" y="24" width="16" height="10" fill="var(--paper)"/><circle cx="32" cy="14" r="4" fill="var(--paper)"/></svg>`}$("#papel").innerHTML=h})();
+
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function artHTML(card,big){return `<img src="art/${card.slug}.png" alt="" onerror="this.remove()">`}
+function renderDeck(){$("#deckGrid").innerHTML=CARDS.map(c=>`<div class="dcell ${called.includes(c.n)?"out":""}" id="deck-${c.n}"><div class="art" style="background:${c.color}">${artHTML(c)}<span>${c.glyph}</span></div><div class="nm">${c.n}. ${c.es}</div></div>`).join("")}
+function renderTabla(){$("#tabla").innerHTML=tabla.map((n,i)=>{const c=CARDS[n-1];return `<button class="cell ${marked.has(i)?"marked":""}" data-i="${i}"><span class="art" style="background:${c.color}">${artHTML(c)}<span>${c.glyph}</span></span><span class="bean">🫘</span><span class="nm">${c.es}</span><span class="en">${c.en}</span></button>`}).join("");
+ document.querySelectorAll(".cell").forEach(el=>el.onclick=()=>{if(over)return;const i=+el.dataset.i;marked.has(i)?marked.delete(i):marked.add(i);renderTabla()});
+ $("#rival").innerHTML=rival.map((n,i)=>{const c=CARDS[n-1];return `<div class="rcell ${rivalMarked.has(i)?"marked":""}" title="${c.es}"><span>${c.glyph}</span><span class="bean">🫘</span></div>`}).join("")}
+function setStatus(msg,kind){const s=$("#status");s.innerHTML=msg;s.className="status"+(kind?" "+kind:"")}
+function newGame(newTablaToo=true){stopAuto();deck=shuffle(CARDS.map(c=>c.n));called=[];over=false;if(newTablaToo||!tabla.length){tabla=shuffle(CARDS.map(c=>c.n)).slice(0,16);rival=shuffle(CARDS.map(c=>c.n)).slice(0,16)}marked=new Set();rivalMarked=new Set();
+ $("#callerGlyph").textContent="🎴";$("#callerArt").style.background="#f2a007";$("#callerName").textContent="¿Listos?";$("#callerEn").textContent="Ready?";$("#callerNum").textContent="—";$("#callerCall").textContent="Corre y se va corriendo con…";$("#callerCallEn").textContent="It runs and it goes running with…";
+ $("#history").innerHTML="";updateCount();renderTabla();renderDeck();setStatus("Fresh deck, fresh tabla. Press <b>Sing a card</b> — or set the caller running on auto.")}
+function updateCount(){$("#countLine").textContent=`${deck.length} card${deck.length===1?"":"s"} left · ${called.length} called`}
+function patternCells(){const p=$("#pattern").value;if(p==="corners")return[0,3,12,15];if(p==="center")return[5,6,9,10];if(p==="full")return[...Array(16).keys()];return null}
+function lineWin(marks){const lines=[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]];return lines.find(l=>l.every(i=>marks.has(i)))}
+function checkPattern(board,marks){const cells=patternCells();if(cells)return cells.every(i=>marks.has(i))?cells:null;const w=lineWin(marks);return w||null}
+function callNext(){if(over)return;if(!deck.length){setStatus("The deck is spent and nobody shouted. <b>New game</b> to deal again.","bad");stopAuto();return}
+ const n=deck.pop();called.push(n);const c=CARDS[n-1];
+ $("#callerArt").style.background=c.color;$("#callerGlyph").textContent=c.glyph;$("#callerArt").querySelectorAll("img").forEach(e=>e.remove());$("#callerArt").insertAdjacentHTML("beforeend",artHTML(c));
+ $("#callerNum").textContent=c.n;$("#callerName").textContent=c.es;$("#callerEn").textContent=c.en;$("#callerCall").textContent="“"+c.call+"…”";$("#callerCallEn").textContent=c.callEn;
+ const hi=document.createElement("span");hi.className="h"+(tabla.includes(n)?" mine":"");hi.style.background=c.color;hi.innerHTML=`<span>${c.glyph}</span><small>${c.es.replace(/^(El|La|Los|Las) /,"")}</small>`;$("#history").prepend(hi);
+ const ri=rival.indexOf(n);if(ri>=0)rivalMarked.add(ri);
+ updateCount();renderTabla();renderDeck();
+ const rw=checkPattern(rival,rivalMarked);
+ if(rw){over=true;stopAuto();setStatus(`<b>¡La rival!</b> The house tabla finished its pattern on <b>${c.es}</b>. Shout sooner next game — <b>New game</b> to deal again.`,"bad");return}
+ setStatus(`<b>${c.es}</b> — ${c.en}. ${tabla.includes(n)?"It's on your tabla. Lay a bean.":"Not on your tabla."}`)}
+function stopAuto(){if(timer){clearInterval(timer);timer=null;$("#btnAuto").textContent="▶ Auto-call"}}
+$("#btnCall").onclick=()=>{stopAuto();callNext()};
+$("#btnAuto").onclick=()=>{if(timer){stopAuto()}else{callNext();timer=setInterval(callNext,+$("#speed").value);$("#btnAuto").textContent="⏸ Pause"}};
+$("#speed").onchange=()=>{if(timer){stopAuto();$("#btnAuto").click()}};
+$("#btnNew").onclick=()=>newGame(true);
+$("#btnTabla").onclick=()=>{if(called.length&&!confirm("Deal a new tabla mid-game? Your beans will clear."))return;tabla=shuffle(CARDS.map(c=>c.n)).slice(0,16);marked=new Set();renderTabla()};
+$("#btnShout").onclick=()=>{if(over)return;const bad=[...marked].filter(i=>!called.includes(tabla[i]));
+ if(bad.length){setStatus(`Not so fast — ${bad.length} bean${bad.length>1?"s sit":" sits"} on cards the caller hasn't sung. A false shout voids the tabla at a real table.`,"bad");return}
+ const w=checkPattern(tabla,marked);
+ if(w){over=true;stopAuto();document.querySelectorAll(".cell").forEach((el,i)=>{if(w.includes(i))el.classList.add("win")});setStatus("<b>¡LOTERÍA! ¡Buenas!</b> Every bean checks out — the pattern is yours and the pot is yours. <b>New game</b> to play again.","good")}
+ else setStatus("Not yet — the pattern isn't complete. Keep listening.","bad")};
+newGame(true);
+</script>
+</body>
+</html>
